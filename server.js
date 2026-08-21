@@ -54,7 +54,7 @@ function requireOrganizerRole(req, res, next) {
 }
 
 /**
- * Format SQLite UTC timestamps into accurate local 12-hour time strings
+ * Format SQLite UTC timestamps into accurate local 12-hour time strings (Asia/Kolkata / IST)
  */
 function formatLocalTimeString(dateStr) {
   if (!dateStr) return 'earlier';
@@ -67,7 +67,17 @@ function formatLocalTimeString(dateStr) {
   }
   const dateObj = new Date(isoStr);
   if (isNaN(dateObj.getTime())) return dateStr;
-  return dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+  try {
+    return dateObj.toLocaleTimeString('en-US', {
+      timeZone: 'Asia/Kolkata',
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  } catch (e) {
+    return dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+  }
 }
 
 /**
