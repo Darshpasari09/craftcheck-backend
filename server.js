@@ -67,17 +67,17 @@ function formatLocalTimeString(dateStr) {
   }
   const dateObj = new Date(isoStr);
   if (isNaN(dateObj.getTime())) return dateStr;
-  try {
-    return dateObj.toLocaleTimeString('en-US', {
-      timeZone: 'Asia/Kolkata',
-      hour: 'numeric',
-      minute: '2-digit',
-      second: '2-digit',
-      hour12: true
-    });
-  } catch (e) {
-    return dateObj.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
-  }
+
+  // Add IST offset (+5 hours 30 minutes = +19,800,000 milliseconds)
+  const istDate = new Date(dateObj.getTime() + (5.5 * 60 * 60 * 1000));
+  let hours = istDate.getUTCHours();
+  const minutes = istDate.getUTCMinutes().toString().padStart(2, '0');
+  const seconds = istDate.getUTCSeconds().toString().padStart(2, '0');
+  const ampm = hours >= 12 ? 'PM' : 'AM';
+  hours = hours % 12;
+  hours = hours ? hours : 12;
+
+  return `${hours}:${minutes}:${seconds} ${ampm} IST`;
 }
 
 /**
