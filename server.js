@@ -56,28 +56,38 @@ function requireOrganizerRole(req, res, next) {
 /**
  * Format SQLite UTC timestamps into accurate local 12-hour time strings (Asia/Kolkata / IST)
  */
-function formatLocalTimeString(dateStr) {
-  if (!dateStr) return 'earlier';
-  let isoStr = dateStr.toString().trim();
-  if (!isoStr.includes('T')) {
-    isoStr = isoStr.replace(' ', 'T');
-  }
-  if (!isoStr.endsWith('Z') && !isoStr.includes('+')) {
-    isoStr += 'Z';
-  }
-  const dateObj = new Date(isoStr);
-  if (isNaN(dateObj.getTime())) return dateStr;
+function formatLocalTimeString(dateVal) {
+  if (!dateVal) return 'earlier';
 
-  // Add IST offset (+5 hours 30 minutes = +19,800,000 milliseconds)
-  const istDate = new Date(dateObj.getTime() + (5.5 * 60 * 60 * 1000));
-  let hours = istDate.getUTCHours();
-  const minutes = istDate.getUTCMinutes().toString().padStart(2, '0');
-  const seconds = istDate.getUTCSeconds().toString().padStart(2, '0');
-  const ampm = hours >= 12 ? 'PM' : 'AM';
-  hours = hours % 12;
-  hours = hours ? hours : 12;
+  let d;
+  if (typeof dateVal === 'number') {
+    d = new Date(dateVal);
+  } else {
+    let s = dateVal.toString().trim();
+    if (/^\d+$/.test(s)) {
+      d = new Date(parseInt(s, 10));
+    } else {
+      s = s.replace(' ', 'T');
+      if (!s.endsWith('Z') && !s.includes('+') && !s.includes('-')) {
+        s += 'Z';
+      }
+      d = new Date(s);
+    }
+  }
 
-  return `${hours}:${minutes}:${seconds} ${ampm} IST`;
+  if (isNaN(d.getTime())) return dateVal.toString();
+
+  try {
+    return d.toLocaleTimeString('en-US', {
+      timeZone: 'Asia/Kolkata',
+      hour: 'numeric',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: true
+    });
+  } catch (e) {
+    return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+  }
 }
 
 /**
