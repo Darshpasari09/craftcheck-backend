@@ -15,6 +15,23 @@ app.use(cors({
 app.options('*', cors());
 app.use(express.json());
 
+app.get('/', (req, res) => {
+  res.json({
+    status: "ONLINE",
+    message: "⛏️ CraftCheck Concurrency API Server Active on Render Cloud",
+    endpoints: "/api/events, /api/auth/login, /api/auth/signup"
+  });
+});
+
+// Fallback middleware: Auto-prefix /api if client omits it in request URL
+app.use((req, res, next) => {
+  if (req.path === '/') return next();
+  if (!req.path.startsWith('/api')) {
+    req.url = '/api' + req.url;
+  }
+  next();
+});
+
 const QR_SECRET = "MIMC_SECRET_CRAFTCHECK_KEY_2026";
 
 function validateEmail(email) {
