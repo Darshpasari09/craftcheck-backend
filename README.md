@@ -1,4 +1,4 @@
-# CraftCheck
+# <img src="app_logo.png" alt="CraftCheck Logo" width="38" align="absmiddle" /> CraftCheck
 
 Event check-in and attendance tracking app built for college club events, workshops, and hackathons.
 
