@@ -1,6 +1,6 @@
 # CraftCheck
 
-Event check-in and attendance tracking app built for the MIC Development Department Stage 2 task (2nd & 3rd Year).
+Event check-in and attendance tracking app built for college club events, workshops, and hackathons.
 
 It consists of a Flutter mobile app and a Node.js + SQLite backend deployed on Render (`https://craftcheck-backend.onrender.com`). Organizers can create events, scan attendees in with a camera, export attendance logs as CSV, and query live event stats in plain English. Attendees can browse events, claim a pass, and present a rotating QR code at the gate.
 
@@ -40,7 +40,7 @@ It consists of a Flutter mobile app and a Node.js + SQLite backend deployed on R
 
 ---
 
-## Design Decisions & Required Tradeoffs
+## Architecture & Design Decisions
 
 ### 1. Preventing Duplicate Check-Ins & Capacity Overbooking
 In-memory locks only work on a single process. To make sure two server processes hitting the same database cannot double-check-in an attendee or exceed event capacity, the constraints live in SQLite:
@@ -80,7 +80,6 @@ The dashboard currently polls live stats on a short interval via `AppProvider` i
 
 ### Backend
 ```bash
-cd backend
 npm install
 node server.js
 ```
