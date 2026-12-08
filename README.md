@@ -49,7 +49,7 @@ In-memory locks only work on a single process. To make sure two server processes
 - `checkins` enforces `UNIQUE(event_id, registration_id)`. A second scan of the same registration hits the constraint and returns HTTP `409` with the original check-in time and station (e.g. `Already checked in at 10:56:53 PM via Station-1`).
 
 **Concurrency Proof:**  
-`backend/scripts/concurrency_proof.js` fires 100 concurrent `POST /api/checkin` requests using `Promise.all()`. Exactly **1** succeeds and **99** are rejected as duplicates.
+`scripts/concurrency_proof.js` fires 100 concurrent `POST /api/checkin` requests using `Promise.all()`. Exactly **1** succeeds and **99** are rejected as duplicates.
 
 ### 2. Preventing QR Sharing / Screenshot Abuse
 **Approach chosen:** Rotating 15-second HMAC-SHA256 tokens.  
@@ -67,7 +67,7 @@ If an attendee is scanned offline at Station A, and then scanned online at Stati
 3. Station A clears the item from its queue and logs it as already checked in (`DUPLICATE_SYNCED`) rather than creating a second entry or silently dropping the state.
 
 ### 4. AI Event Insights
-The Organizer Dashboard includes a natural-language query box (`AI EVENT INSIGHTS`) backed by `backend/ai_service.js`.
+The Organizer Dashboard includes a natural-language query box (`AI EVENT INSIGHTS`) backed by `ai_service.js`.
 - **No hallucinated numbers:** The server queries SQLite first for exact counts (`registered`, `checked_in`, `capacity`, `no_show_rate`, peak check-in hour) and passes those computed numbers as strict context.
 - **Deterministic intent engine & fallback:** Rather than letting an external LLM guess stats, `ai_service.js` classifies the question intent and formats the verified DB numbers directly. If the insights handler fails or times out, it falls back to returning the raw event stats instead of a `500` error.
 
