@@ -10,15 +10,15 @@ It consists of a Flutter mobile app and a Node.js + SQLite backend deployed on R
 
 | Attendee Login | Attendee Sign Up | Organizer Login |
 | :---: | :---: | :---: |
-| ![Attendee Login](screenshots/login_attendee.jpg) | ![Attendee Sign Up](screenshots/signup_attendee.jpg) | ![Organizer Login](screenshots/login_organizer.jpg) |
+| ![Attendee Login](login_attendee.jpg) | ![Attendee Sign Up](signup_attendee.jpg) | ![Organizer Login](login_organizer.jpg) |
 
 | Event Portal | Claim Ticket | My Passes |
 | :---: | :---: | :---: |
-| ![Event Portal](screenshots/event_portal.jpg) | ![Register Modal](screenshots/register_modal.jpg) | ![My Passes](screenshots/my_passes.jpg) |
+| ![Event Portal](event_portal.jpg) | ![Register Modal](register_modal.jpg) | ![My Passes](my_passes.jpg) |
 
 | Live 15s Rotating QR | Organizer Dashboard | Create Event |
 | :---: | :---: | :---: |
-| ![Dynamic QR](screenshots/dynamic_qr.jpg) | ![Organizer Dashboard](screenshots/organizer_dashboard.jpg) | ![Create Event](screenshots/create_event.jpg) |
+| ![Dynamic QR](dynamic_qr.jpg) | ![Organizer Dashboard](organizer_dashboard.jpg) | ![Create Event](create_event.jpg) |
 
 ---
 
